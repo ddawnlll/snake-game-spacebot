@@ -66,7 +66,7 @@ def main():
                 running = False
 
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_q:
+                if event.key in (pygame.K_q, pygame.K_ESCAPE):
                     running = False
 
                 if game_over:
@@ -124,7 +124,7 @@ def main():
             draw_text(screen, "Game Over", font, WHITE, WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2 - 30, center=True)
             draw_text(
                 screen,
-                "Press R to restart or Q to quit",
+                "Press R to restart or Esc/Q to quit",
                 small_font,
                 WHITE,
                 WINDOW_WIDTH // 2,
