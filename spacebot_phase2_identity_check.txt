@@ -1,0 +1,2 @@
+phase2 live git identity verification
+branch=spacebot/phase2-live-verify-20260404-042138
