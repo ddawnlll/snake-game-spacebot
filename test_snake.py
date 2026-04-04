@@ -37,6 +37,7 @@ from snake import (
     load_best_score,
     maybe_add_rock,
     maybe_spawn_bonus_food,
+    normalize_best_score,
     next_pause_state,
     next_direction,
     next_hint_visibility,
@@ -321,9 +322,24 @@ class RockTests(unittest.TestCase):
 
 
 class BestScorePersistenceTests(unittest.TestCase):
+    def test_normalize_best_score_keeps_non_negative_integers(self):
+        self.assertEqual(normalize_best_score(0), 0)
+        self.assertEqual(normalize_best_score(12), 12)
+
+    def test_normalize_best_score_rejects_invalid_values(self):
+        for value in (-1, None, "7", 2.5, True, False):
+            with self.subTest(value=value):
+                self.assertEqual(normalize_best_score(value), 0)
+
     def test_load_best_score_defaults_to_zero_when_missing(self):
         with TemporaryDirectory() as tmpdir:
             score_file = Path(tmpdir) / "best_score.json"
+            self.assertEqual(load_best_score(score_file), 0)
+
+    def test_load_best_score_defaults_to_zero_for_invalid_payload_value(self):
+        with TemporaryDirectory() as tmpdir:
+            score_file = Path(tmpdir) / "best_score.json"
+            score_file.write_text('{"best_score": true}')
             self.assertEqual(load_best_score(score_file), 0)
 
     def test_save_and_load_best_score_round_trip(self):

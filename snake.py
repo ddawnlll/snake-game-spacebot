@@ -265,6 +265,13 @@ def draw_pause_overlay(surface, font, small_font):
     draw_text(surface, "Press P or Space to continue", small_font, SAND, WINDOW_WIDTH // 2, card.y + 76, center=True)
 
 
+def normalize_best_score(best_score):
+    """Return a sanitized persisted best score value."""
+    if type(best_score) is int and best_score >= 0:
+        return best_score
+    return 0
+
+
 def load_best_score(score_file=BEST_SCORE_FILE):
     """Return the saved best score for this machine."""
     try:
@@ -272,8 +279,7 @@ def load_best_score(score_file=BEST_SCORE_FILE):
     except (FileNotFoundError, OSError, json.JSONDecodeError):
         return 0
 
-    best_score = data.get("best_score", 0)
-    return best_score if isinstance(best_score, int) and best_score >= 0 else 0
+    return normalize_best_score(data.get("best_score", 0))
 
 
 def save_best_score(best_score, score_file=BEST_SCORE_FILE):
